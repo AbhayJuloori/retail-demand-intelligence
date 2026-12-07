@@ -1,0 +1,95 @@
+{
+  "decision_window_start": "2016-04-25",
+  "series": 2000,
+  "dispersion_k": 8.993539913779845,
+  "dispersion_fitted_on": [
+    "2016-02-29",
+    "2016-03-28"
+  ],
+  "margins_assumed": {
+    "FOODS": 0.3,
+    "HOUSEHOLD": 0.35,
+    "HOBBIES": 0.4
+  },
+  "unconstrained": {
+    "budget": 512051.64,
+    "spend": 512051.64,
+    "units_ordered": 219876,
+    "sales_dollars_served": 240544.41,
+    "dollar_fill_rate": 0.9867730424752866,
+    "unit_fill_rate": 0.984916599110718,
+    "series_short": 20,
+    "leftover_cost": 350339.59
+  },
+  "budgets": [
+    {
+      "share": 0.5,
+      "budget": 256025.82,
+      "proportional": {
+        "spend": 254735.55,
+        "units_ordered": 109482,
+        "sales_dollars_served": 224583.01,
+        "dollar_fill_rate": 0.9212954307407566,
+        "unit_fill_rate": 0.8890976981845874,
+        "series_short": 153,
+        "leftover_cost": 104043.06
+      },
+      "marginal": {
+        "spend": 256025.8,
+        "units_ordered": 116547,
+        "sales_dollars_served": 231266.35,
+        "dollar_fill_rate": 0.9487121494827878,
+        "unit_fill_rate": 0.9436337730611443,
+        "series_short": 141,
+        "leftover_cost": 100684.08
+      },
+      "extra_sales_dollars": 6683.34
+    },
+    {
+      "share": 0.7,
+      "budget": 358436.15,
+      "proportional": {
+        "spend": 355718.67,
+        "units_ordered": 153006,
+        "sales_dollars_served": 235015.78,
+        "dollar_fill_rate": 0.9640932228458994,
+        "unit_fill_rate": 0.9554990542167194,
+        "series_short": 52,
+        "leftover_cost": 197836.1
+      },
+      "marginal": {
+        "spend": 358436.14,
+        "units_ordered": 157411,
+        "sales_dollars_served": 236989.45,
+        "dollar_fill_rate": 0.9721897407939784,
+        "unit_fill_rate": 0.969440145429533,
+        "series_short": 43,
+        "leftover_cost": 199186.42
+      },
+      "extra_sales_dollars": 1973.67
+    },
+    {
+      "share": 0.9,
+      "budget": 460846.47,
+      "proportional": {
+        "spend": 458184.67,
+        "units_ordered": 196992,
+        "sales_dollars_served": 239356.37,
+        "dollar_fill_rate": 0.9818994300555052,
+        "unit_fill_rate": 0.97963495221952,
+        "series_short": 26,
+        "leftover_cost": 297292.17
+      },
+      "marginal": {
+        "spend": 460846.36,
+        "units_ordered": 198607,
+        "sales_dollars_served": 239564.06,
+        "dollar_fill_rate": 0.9827514144224788,
+        "unit_fill_rate": 0.9806298670990248,
+        "series_short": 25,
+        "leftover_cost": 299816.97
+      },
+      "extra_sales_dollars": 207.69
+    }
+  ]
+}
