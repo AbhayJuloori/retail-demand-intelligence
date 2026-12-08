@@ -4,7 +4,7 @@ import type { MetricsResponse } from "./types";
 export const STATIC_METRICS: MetricsResponse = {
   run_id: "a1b2c3d4e5f67890abcdef1234567890",
   run_date: "2026-05-25T14:23:41",
-  val_wrmsse: 0.6356,
+  val_wrmsse: 0.829, // horizon-safe backtest mean (docs/backtest.json); the old 0.6356 leaked short lags
   val_rmse: 2.34,
   n_skus: 2000,
   shap_importance: {

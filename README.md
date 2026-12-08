@@ -42,7 +42,7 @@ Reproduce with `python -m ml.backtest` (writes `docs/backtest.json`).
 
 ## Budget-constrained ordering
 
-`ml/budget.py` turns the 28-day forecasts into order quantities when the buyer cannot fund every order. Demand per series is modelled as negative binomial around the forecast, with one dispersion factor (k = 8.99) fitted on the first two backtest origins. It is then tested on the 2016-04-25 window.
+`ml/budget.py` turns the 28-day forecasts into order quantities when the buyer cannot fund every order. Demand per series is modelled as Normal around the forecast, with standard deviation k·√forecast and one dispersion factor (k = 8.99) fitted on the first two backtest origins. It is then tested on the 2016-04-25 window.
 
 The two allocation rules compared:
 
@@ -70,6 +70,7 @@ M5 Walmart Dataset (30,490 SKUs × 5 years of daily sales)
 ┌──────────────────────────────────────────────────────┐
 │  Feature Engineering (ml/pipeline.py)                │
 │  lag-1/7/14/28/364d · rolling mean/std · SNAP flags  │
+│  (ml.train; ml/backtest.py uses lags of 28d+ only)   │
 │  calendar events · price momentum · hierarchy cats   │
 └──────────────────────────────────────────────────────┘
         │
