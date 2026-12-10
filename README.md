@@ -106,6 +106,8 @@ M5 Walmart Dataset (30,490 SKUs × 5 years of daily sales)
         └─────────────────────────┘
 ```
 
+`ml.train` and the API still use the original short lags. At serving time `ml/predict.py` fills lag-1 to lag-14 recursively from Prophet's own forecast, so served forecasts do not read future sales, but that model was trained on actual lags. Its served accuracy is unmeasured: the 0.767 score assumes actual sales in those lags, and the 0.829 score belongs to the horizon-safe model, not this one. Moving serving to the horizon-safe feature set is open work.
+
 ---
 
 ## Dashboard pages

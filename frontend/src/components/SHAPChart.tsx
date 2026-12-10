@@ -24,7 +24,7 @@ export default function SHAPChart({ importance }: { importance: Record<string, n
     <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <h2 className="text-base font-semibold text-slate-900">Feature Importance</h2>
       <p className="mt-0.5 text-xs text-slate-400">
-        Top 10 features by mean absolute SHAP value — higher means more influence on forecast accuracy.
+        Top 10 features by importance (SHAP from a live training run; LightGBM gain share in the static demo). Higher means more influence on the forecast.
       </p>
       <div className="mt-5 h-[320px]">
         <Bar
