@@ -3,13 +3,13 @@
 import SHAPChart from "../components/SHAPChart";
 import { STATIC_METRICS } from "../lib/static";
 
+// Mean WRMSSE over three 28-day backtest origins (docs/backtest.json, `python -m ml.backtest`).
+// Kaggle leaderboard scores are on the full private set, so they are not comparable and are not shown.
 const BENCHMARKS = [
-  { label: "Seasonal naive baseline", score: 1.0, note: "No ML — repeat last year's pattern" },
-  { label: "Simple LGBM (no tuning)", score: 0.72, note: "Single LightGBM, raw lag features" },
-  { label: "This model (Prophet + LGBM)", score: 0.636, note: "Ensemble on 2,000-SKU sample", highlight: true },
-  { label: "Well-tuned LGBM (full dataset)", score: 0.60, note: "Hyperparameter search, 30k SKUs" },
-  { label: "Top 10% public submissions", score: 0.57, note: "M5 Kaggle leaderboard" },
-  { label: "M5 competition winner", score: 0.50, note: "Private leaderboard, best known result" },
+  { label: "Seasonal naive, 364-day", score: 1.176, note: "Same day last year" },
+  { label: "Seasonal naive, 7-day", score: 1.109, note: "Same weekday last week" },
+  { label: "This model (horizon-safe LightGBM)", score: 0.829, note: "Lags of 28+ days only, 3 origins", highlight: true },
+  { label: "Leaky LightGBM (not usable)", score: 0.767, note: "Uses 1-7 day lags a 28-day forecast cannot have" },
 ];
 
 function scoreColor(score: number) {
@@ -19,7 +19,7 @@ function scoreColor(score: number) {
 }
 
 function barWidth(score: number) {
-  return Math.round((1 - (score - 0.45) / 0.6) * 100);
+  return Math.max(4, Math.min(100, Math.round((1 - (score - 0.45) / 0.8) * 100)));
 }
 
 export default function ModelMetrics() {
@@ -90,8 +90,8 @@ export default function ModelMetrics() {
 
       {/* Benchmark comparison */}
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900">How does 0.636 compare?</h2>
-        <p className="mt-0.5 text-xs text-slate-400">M5 competition benchmarks — lower is better.</p>
+        <h2 className="text-base font-semibold text-slate-900">How does 0.829 compare?</h2>
+        <p className="mt-0.5 text-xs text-slate-400">Rolling backtest, same series and windows — lower is better.</p>
         <div className="mt-5 space-y-2.5">
           {BENCHMARKS.map(({ label, score: s, note, highlight }) => (
             <div
@@ -122,8 +122,8 @@ export default function ModelMetrics() {
           ))}
         </div>
         <p className="mt-4 text-xs text-slate-400">
-          Trained on a 2,000-SKU sample. Full 30,490-SKU training expected to improve WRMSSE by ~0.01–0.02 through better
-          ensemble calibration.
+          2,000-SKU sample. The earlier 0.636 came from a validation setup that leaked short lags into a 28-day
+          forecast and is withdrawn.
         </p>
       </section>
 

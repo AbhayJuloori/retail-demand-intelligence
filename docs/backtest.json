@@ -1,0 +1,95 @@
+{
+  "horizon_days": 28,
+  "series_sample": 2000,
+  "seed": 42,
+  "metric": "bottom-level (item-store) WRMSSE, dollar-weighted on the 28 days before origin",
+  "windows": [
+    {
+      "origin": "2016-02-29",
+      "end": "2016-03-27",
+      "train_rows": 1404804,
+      "train_start": "2014-03-01",
+      "snaive_7": {
+        "wrmsse": 1.12698234342433,
+        "series": 2000,
+        "mean_rmsse": 0.9518338801608497
+      },
+      "snaive_364": {
+        "wrmsse": 1.1950589620136385,
+        "series": 2000,
+        "mean_rmsse": 1.033294785395496
+      },
+      "lgbm_safe": {
+        "wrmsse": 0.8555352757386853,
+        "series": 2000,
+        "mean_rmsse": 0.7304423804348291
+      },
+      "lgbm_leaky": {
+        "wrmsse": 0.7771350838150977,
+        "series": 2000,
+        "mean_rmsse": 0.6960883599083486
+      },
+      "seconds": 33.5
+    },
+    {
+      "origin": "2016-03-28",
+      "end": "2016-04-24",
+      "train_rows": 1411555,
+      "train_start": "2014-03-29",
+      "snaive_7": {
+        "wrmsse": 1.1018703690013691,
+        "series": 2000,
+        "mean_rmsse": 0.9601636964864779
+      },
+      "snaive_364": {
+        "wrmsse": 1.1571615899019512,
+        "series": 2000,
+        "mean_rmsse": 1.0450159669958332
+      },
+      "lgbm_safe": {
+        "wrmsse": 0.8019186951758543,
+        "series": 2000,
+        "mean_rmsse": 0.7295325204730748
+      },
+      "lgbm_leaky": {
+        "wrmsse": 0.7537513305899312,
+        "series": 2000,
+        "mean_rmsse": 0.7033759827208051
+      },
+      "seconds": 34.7
+    },
+    {
+      "origin": "2016-04-25",
+      "end": "2016-05-22",
+      "train_rows": 1417651,
+      "train_start": "2014-04-26",
+      "snaive_7": {
+        "wrmsse": 1.0975995603090882,
+        "series": 2000,
+        "mean_rmsse": 0.9841248908587563
+      },
+      "snaive_364": {
+        "wrmsse": 1.1746474917519958,
+        "series": 2000,
+        "mean_rmsse": 1.046269391093305
+      },
+      "lgbm_safe": {
+        "wrmsse": 0.8305392813475035,
+        "series": 2000,
+        "mean_rmsse": 0.7513575592218589
+      },
+      "lgbm_leaky": {
+        "wrmsse": 0.770544306679801,
+        "series": 2000,
+        "mean_rmsse": 0.724765396962279
+      },
+      "seconds": 34.4
+    }
+  ],
+  "mean_wrmsse": {
+    "snaive_7": 1.1088174242449291,
+    "snaive_364": 1.1756226812225286,
+    "lgbm_safe": 0.8293310840873477,
+    "lgbm_leaky": 0.7671435736949433
+  }
+}
